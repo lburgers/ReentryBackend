@@ -14,7 +14,11 @@ module.exports = {
 };
 
 const checkExists = async (dict) => {
-    return (await Employee.findOne(dict)) || (await Employer.findOne(dict))
+    const [employee, employer] = await Promise.all([
+        Employee.findOne(dict),
+        Employer.findOne(dict)
+    ]);
+    return employee || employer;
 }
 
 async function authenticate({ email, phone_number, password }) {

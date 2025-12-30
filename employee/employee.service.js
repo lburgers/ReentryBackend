@@ -15,7 +15,11 @@ module.exports = {
 };
 
 const checkExists = async (dict) => {
-    return (await Employee.findOne(dict)) || (await Employer.findOne(dict))
+    const [employee, employer] = await Promise.all([
+        Employee.findOne(dict),
+        Employer.findOne(dict)
+    ]);
+    return employee || employer;
 }
 
 const createPrefixes = (user) => {
